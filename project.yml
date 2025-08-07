@@ -1,0 +1,55 @@
+name: TheCube
+options:
+  bundleIdPrefix: com.thecube
+  deploymentTarget:
+    iOS: 15.0
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+settings:
+  MARKETING_VERSION: 1.0.0
+  CURRENT_PROJECT_VERSION: 1
+  DEVELOPMENT_TEAM: ""
+  CODE_SIGN_STYLE: Automatic
+  SWIFT_VERSION: 5.0
+targets:
+  TheCube:
+    type: application
+    platform: iOS
+    deploymentTarget: 15.0
+    sources:
+      - path: TheCube
+        createIntermediateGroups: true
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.thecube.game
+      INFOPLIST_FILE: TheCube/Info.plist
+      TARGETED_DEVICE_FAMILY: 1,2
+      ENABLE_PREVIEWS: YES
+    info:
+      path: TheCube/Info.plist
+      properties:
+        CFBundleDisplayName: The Cube
+        CFBundleShortVersionString: 1.0.0
+        CFBundleVersion: 1
+        UILaunchStoryboardName: ""
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIRequiredDeviceCapabilities:
+          - armv7
+          - metal
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+    dependencies:
+      - package: SocketIO
+        product: SocketIO
+packages:
+  SocketIO:
+    url: https://github.com/socketio/socket.io-client-swift
+    from: 16.0.0
